@@ -1,0 +1,12 @@
+id,nama_dosen,bidang_keahlian,kuota_maksimal,jumlah_bimbingan
+D01,Arif Rahman,Deep Learning;Business Intelligence;Web Development;Mobile Development,10,6
+D02,Azty Achbarrifha Nour. A,Analisis Proses Bisnis;Adopsi TI,10,7
+D03,Imam Azhari,Human Centered Computing;Ubiquitous Computing;Mobile Computing;HCI;Usability Testing;User Studies,10,5
+D04,Imam Riadi,Keamanan Informasi;Manajemen Risiko,10,8
+D05,Mursid WH,Sistem Jaringan;Web Development;Multimedia;Edutainment,10,4
+D06,Farid Suryanto,Gamifikasi;Visualisasi Informasi;LLM,10,5
+D07,Iwan Tri Riyadi Yanto,Data Mining;Process Mining;Social Media Analysis;Statistik PLS,10,3
+D08,Sri Handayaningsih,Enterprise System;Analisis Proses Bisnis;IT Governance,10,6
+D09,Suprihatin,Sistem Pendukung Keputusan;Pengembangan Sistem Informasi,10,5
+D10,Tawar,Enterprise System;Tata Kelola TI;Audit SI;Manajemen Rantai Pasok,10,7
+D11,Ardiansyah,Adopsi TI,10,4
