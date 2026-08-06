@@ -1,6 +1,6 @@
 id,nama_dosen,bidang_keahlian,kuota_maksimal,jumlah_bimbingan
 D01,"Dr. Arif Rahman, S.Kom., M.T.",Deep Learning;Business Intelligence;Web Development;Mobile Development,10,6
-D02,"S.T., Azty Achbarrifha Nour, M.Eng",Analisis Proses Bisnis;Adopsi TI,10,7
+D02,"Azty Achbarrifha Nour, S.T., M.Eng",Analisis Proses Bisnis;Adopsi TI,10,7
 D03,"Imam Azhari, S.Si., M.Cs.",Human Centered Computing;Ubiquitous Computing;Mobile Computing;HCI;Usability Testing;User Studies,10,5
 D04,"Prof. Dr. Ir. Imam Riadi, M.Kom.",Keamanan Informasi;Manajemen Risiko,10,8
 D05,"Dr. Mursid Wahyu Hananto, S.Si., M.Kom.",Sistem Jaringan;Web Development;Multimedia;Edutainment,10,4
