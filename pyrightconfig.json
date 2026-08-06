@@ -1,10 +1,9 @@
 {
-  "pythonPath": "/home/arwansyah/skbm_/.venv/bin/python",
-  "venvPath": "/home/arwansyah/skbm_",
+  "venvPath": ".",
   "venv": ".venv",
-  "pythonVersion": "3.12",
   "typeCheckingMode": "basic",
   "extraPaths": [
-    "/home/arwansyah/skbm_/.venv/lib/python3.12/site-packages"
+    ".venv/Lib/site-packages",
+    "."
   ]
 }

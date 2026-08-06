@@ -24,15 +24,30 @@ def load_dosen_csv() -> list[dict]:
     with open(CSV_PATH, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
-            nama = row["nama_dosen"].strip()
-            if not nama:
-                continue
-            keahlian_raw = row["bidang_keahlian"].strip()
-            keahlian = [k.strip() for k in keahlian_raw.split(";") if k.strip()]
-            kuota = int(row["kuota_maksimal"])
-            bimbingan = int(row["jumlah_bimbingan"])
+            try:
+                nama = row["nama_dosen"].strip()
+                if not nama:
+                    continue
+                keahlian_raw = row.get("bidang_keahlian", "").strip()
+                keahlian = [k.strip() for k in keahlian_raw.split(";") if k.strip()]
+                kuota = int(row["kuota_maksimal"])
+                bimbingan = int(row["jumlah_bimbingan"])
+                d_id = row["id"].strip()
+            except (KeyError, ValueError):
+                # Fallback jika baris CSV tidak menggunakan tanda petik untuk koma dalam nama
+                raw_line = ",".join([v for v in row.values() if v is not None])
+                parts = [p.strip() for p in raw_line.split(",")]
+                if len(parts) < 5:
+                    continue
+                d_id = parts[0]
+                bimbingan = int(parts[-1])
+                kuota = int(parts[-2])
+                keahlian_raw = parts[-3]
+                keahlian = [k.strip() for k in keahlian_raw.split(";") if k.strip()]
+                nama = ", ".join(parts[1:-3])
+
             dosen_list.append({
-                "id": row["id"].strip(),
+                "id": d_id,
                 "nama_dosen": nama,
                 "keahlian": keahlian,
                 "kuota_maksimal": kuota,
@@ -40,6 +55,7 @@ def load_dosen_csv() -> list[dict]:
                 "sisa_kuota": kuota - bimbingan,
             })
     return dosen_list
+
 
 
 # ── Sinonim / Alias Keahlian (normalisasi keyword pencarian) ─────────────────
