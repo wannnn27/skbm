@@ -25,74 +25,74 @@ page_header("Form Rekomendasi Dosen Pembimbing", "Isi data mahasiswa dan topik p
 # FORM INPUT
 # ════════════════════════════════════════════════════════════════════════════════
 
-with st.form("form_rekomendasi", clear_on_submit=False):
-    # ── Identitas ──────────────────────────────────────────────────────────────
-    sec_head("Data Mahasiswa")
-    c1, c2, c3 = st.columns([2, 1.5, 1.5])
-    nama = c1.text_input("Nama Lengkap *", placeholder="Masukkan nama lengkap")
-    nim  = c2.text_input("NIM *", placeholder="Contoh: 2200018001")
-    angkatan = c3.selectbox("Angkatan", [str(y) for y in range(2025, 2018, -1)])
+# ── Identitas ──────────────────────────────────────────────────────────────
+sec_head("Data Mahasiswa")
+c1, c2, c3 = st.columns([2, 1.5, 1.5])
+nama = c1.text_input("Nama Lengkap *", placeholder="Masukkan nama lengkap")
+nim  = c2.text_input("NIM *", placeholder="Contoh: 2200018001")
+angkatan = c3.selectbox("Angkatan", [str(y) for y in range(2025, 2018, -1)])
 
-    divider()
+divider()
 
-    # ── Topik ──────────────────────────────────────────────────────────────────
-    sec_head("Topik & Minat Penelitian")
-    st.markdown("<div class='step'><span class='step-n'>1</span> <strong>Topik Utama</strong></div>", unsafe_allow_html=True)
-    topic_opts = list(TOPICS.keys())
-    sel_topic  = st.selectbox("Topik Penelitian", ["— Pilih Topik —"] + topic_opts, label_visibility="collapsed")
+# ── Topik ──────────────────────────────────────────────────────────────────
+sec_head("Topik & Minat Penelitian")
+st.markdown("<div class='step'><span class='step-n'>1</span> <strong>Topik Utama</strong></div>", unsafe_allow_html=True)
+topic_opts = list(TOPICS.keys())
+sel_topic  = st.selectbox("Topik Penelitian", ["— Pilih Topik —"] + topic_opts, label_visibility="collapsed")
 
-    is_other   = sel_topic == "Lainnya / Topik Bebas"
-    is_chosen  = not sel_topic.startswith("—")
+is_other   = sel_topic == "Lainnya / Topik Bebas"
+is_chosen  = not sel_topic.startswith("—")
 
-    # Tampilkan deskripsi topik (kecuali topik Lainnya)
-    if is_chosen and not is_other:
-        st.caption(TOPICS[sel_topic]["deskripsi"])
+# Tampilkan deskripsi topik (kecuali topik Lainnya)
+if is_chosen and not is_other:
+    st.caption(TOPICS[sel_topic]["deskripsi"])
 
-    st.markdown(
-        "<div class='step'><span class='step-n'>2</span> <strong>Sub-Topik</strong> "
-        "<em style='font-weight:400;color:#64748B'>– mempersempit matching ke keahlian dosen "
-        "(pilih satu atau lebih)</em></div>",
-        unsafe_allow_html=True,
+st.markdown(
+    "<div class='step'><span class='step-n'>2</span> <strong>Sub-Topik</strong> "
+    "<em style='font-weight:400;color:#64748B'>– mempersempit matching ke keahlian dosen "
+    "(pilih satu atau lebih)</em></div>",
+    unsafe_allow_html=True,
+)
+
+if is_other:
+    # Topik bebas: tidak ada subtopik, arahkan ke kolom deskripsi
+    st.info(
+        "🗒️ **Topik Bebas dipilih** – subtopik tidak tersedia untuk kategori ini. "
+        "Tuliskan topik penelitianmu secara detail di kolom **Deskripsi Minat Penelitian** "
+        "di bawah agar sistem dapat mencocokkan dosen yang paling relevan.",
     )
-
-    if is_other:
-        # Topik bebas: tidak ada subtopik, arahkan ke kolom deskripsi
-        st.info(
-            "🗒️ **Topik Bebas dipilih** – subtopik tidak tersedia untuk kategori ini. "
-            "Tuliskan topik penelitianmu secara detail di kolom **Deskripsi Minat Penelitian** "
-            "di bawah agar sistem dapat mencocokkan dosen yang paling relevan.",
+    sel_subs = []
+else:
+    sub_opts = TOPICS.get(sel_topic, {}).get("subtopik", []) if is_chosen else []
+    if sub_opts:
+        sel_subs = st.multiselect(
+            "Sub-topik", sub_opts,
+            label_visibility="collapsed",
+            placeholder="Pilih sub-topik yang relevan...",
         )
-        sel_subs = []
     else:
-        sub_opts = TOPICS.get(sel_topic, {}).get("subtopik", []) if is_chosen else []
-        if sub_opts:
-            sel_subs = st.multiselect(
-                "Sub-topik", sub_opts,
-                label_visibility="collapsed",
-                placeholder="Pilih sub-topik yang relevan...",
-            )
-        else:
-            st.caption("⬆️ Pilih topik utama terlebih dahulu untuk melihat daftar sub-topik.")
-            sel_subs = []
+        st.caption("⬆️ Pilih topik utama terlebih dahulu untuk melihat daftar sub-topik.")
+        sel_subs = []
 
-    st.markdown("<div class='step'><span class='step-n'>3</span> <strong>Metode Penelitian</strong> <em style='font-weight:400;color:#64748B'>(opsional)</em></div>", unsafe_allow_html=True)
-    sel_method = st.selectbox("Metode", ["— Belum ditentukan —"] + METODE_PENELITIAN, label_visibility="collapsed")
-    method = None if sel_method.startswith("—") else sel_method
+st.markdown("<div class='step'><span class='step-n'>3</span> <strong>Metode Penelitian</strong> <em style='font-weight:400;color:#64748B'>(opsional)</em></div>", unsafe_allow_html=True)
+sel_method = st.selectbox("Metode", ["— Belum ditentukan —"] + METODE_PENELITIAN, label_visibility="collapsed")
+method = None if sel_method.startswith("—") else sel_method
 
-    st.markdown(
-        "<div class='step'><span class='step-n'>4</span> <strong>Deskripsi Minat Penelitian</strong> "
-        "<em style='font-weight:400;color:#64748B'>(opsional – wajib jika pilih Lainnya)</em></div>",
-        unsafe_allow_html=True,
-    )
-    free_text = st.text_area(
-        "Deskripsi",
-        label_visibility="collapsed",
-        placeholder="Contoh: Saya ingin mengembangkan sistem klasifikasi penyakit berbasis deep learning menggunakan data citra medis...",
-        height=90,
-    )
+st.markdown(
+    "<div class='step'><span class='step-n'>4</span> <strong>Deskripsi Minat Penelitian</strong> "
+    "<em style='font-weight:400;color:#64748B'>(opsional – wajib jika pilih Lainnya)</em></div>",
+    unsafe_allow_html=True,
+)
+free_text = st.text_area(
+    "Deskripsi",
+    label_visibility="collapsed",
+    placeholder="Contoh: Saya ingin mengembangkan sistem klasifikasi penyakit berbasis deep learning menggunakan data citra medis...",
+    height=90,
+)
 
-    divider()
-    submitted = st.form_submit_button("Proses Rekomendasi", type="primary", use_container_width=True)
+divider()
+submitted = st.button("Proses Rekomendasi", type="primary", use_container_width=True)
+
 
 # ── Validasi & proses ─────────────────────────────────────────────────────────
 
